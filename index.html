@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qualification Check</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#1e3c72,#2a5298);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:#fff;
+}
+
+.container{
+  background:#ffffff;
+  color:#333;
+  padding:25px;
+  width:90%;
+  max-width:420px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+}
+
+h1{
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+p{
+  font-size:14px;
+  color:#555;
+}
+
+.progress-bar{
+  width:100%;
+  background:#eee;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+  height:10px;
+}
+
+.progress{
+  height:100%;
+  width:0%;
+  background:#28a745;
+  transition:width 0.4s ease;
+}
+
+.timer{
+  font-size:13px;
+  color:#d9534f;
+  margin-bottom:10px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:15px;
+  background:#28a745;
+  color:#fff;
+  border:none;
+  border-radius:6px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#218838;
+}
+
+.small{
+  font-size:11px;
+  margin-top:10px;
+  color:#777;
+}
+.hidden{
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Check If You Qualify</h1>
+<p>Answer a few quick questions to see available offers in your area.</p>
+
+<div class="timer">
+Offer availability expires in <span id="countdown">02:00</span>
+</div>
+
+<div class="progress-bar">
+<div class="progress" id="progress"></div>
+</div>
+
+<input type="email" id="email" placeholder="Enter your email (optional)">
+
+<button onclick="startProcess()">Start Qualification</button>
+
+<div class="small">
+Must complete all required steps to access final page.
+</div>
+
+<div id="countryMessage" class="small hidden"></div>
+
+</div>
+
+<script>
+
+// Countdown Timer (2 minutes)
+let time = 120;
+let countdownEl = document.getElementById("countdown");
+
+let timer = setInterval(function(){
+  let minutes = Math.floor(time / 60);
+  let seconds = time % 60;
+  countdownEl.innerHTML = 
+    (minutes < 10 ? "0" : "") + minutes + ":" +
+    (seconds < 10 ? "0" : "") + seconds;
+  time--;
+  if(time < 0){
+    clearInterval(timer);
+  }
+},1000);
+
+
+// Basic Country Detection
+fetch("https://ipapi.co/json/")
+.then(response => response.json())
+.then(data => {
+  if(data.country !== "US"){
+    let msg = document.getElementById("countryMessage");
+    msg.classList.remove("hidden");
+    msg.innerHTML = "⚠ Offers may vary depending on your country.";
+  }
+});
+
+
+// Progress Animation + Redirect
+function startProcess(){
+
+  let email = document.getElementById("email").value;
+
+  // Optional: Save email locally (no backend)
+  if(email){
+    localStorage.setItem("user_email", email);
+  }
+
+  let progress = document.getElementById("progress");
+  let width = 0;
+
+  let interval = setInterval(function(){
+    width += 10;
+    progress.style.width = width + "%";
+
+    if(width >= 100){
+      clearInterval(interval);
+      window.location.href = "https://www.effectivegatecpm.com/npjiyvwu?key=56b43692e1b008460ab778dd2b67f7a4";
+    }
+  },200);
+}
+
+</script>
+
+</body>
+</html>
